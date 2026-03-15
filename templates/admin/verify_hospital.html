@@ -1,0 +1,163 @@
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .verify-container {
+        max-width: 1280px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+    }
+
+    h2 {
+        color: #1e3a8a;
+        font-size: 1.85rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        letter-spacing: -0.3px;
+    }
+
+    .table-container {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        overflow-x: auto;
+        border: 1px solid #e2e8f0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.95rem;
+    }
+
+    thead th {
+        background: linear-gradient(90deg, #5163f6, #8bf6ee);
+        color: white;
+        padding: 14px 12px;
+        text-align: left;
+        font-weight: 600;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    tbody tr {
+        transition: background 0.2s ease;
+    }
+
+    tbody tr:hover {
+        background: #f0f9ff;
+    }
+
+    tbody td {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e2e8f0;
+        color: #1e2937;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .action-links {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+    }
+
+    .btn {
+        padding: 8px 18px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.2s ease;
+        display: inline-block;
+        text-align: center;
+        min-width: 90px;
+    }
+
+    .btn-approve {
+        background: #10b981;
+        color: white;
+    }
+
+    .btn-approve:hover {
+        background: #059669;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+
+    .btn-reject {
+        background: #ef4444;
+        color: white;
+    }
+
+    .btn-reject:hover {
+        background: #dc2626;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .no-data {
+        text-align: center;
+        padding: 3rem;
+        color: #64748b;
+        font-style: italic;
+    }
+</style>
+
+<div class="verify-container">
+    <h2>Verify Hospital</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Place</th>
+                    <th>Pin</th>
+                    <th>District</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td>{{ i.name }}</td>
+                    <td>{{ i.email }}</td>
+                    <td>{{ i.phone }}</td>
+                    <td>{{ i.place }}</td>
+                    <td>{{ i.pin }}</td>
+                    <td>{{ i.district }}</td>
+                    <td>{{ i.latitude }}</td>
+                    <td>{{ i.longitude }}</td>
+                    <td>
+                        <div class="action-links">
+                            <a href="/myapp/approve_hospital/{{ i.id }}" class="btn btn-approve">Approve</a>
+                            <a href="/myapp/reject_hospital/{{ i.id }}" class="btn btn-reject">Reject</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="9" class="no-data">No pending hospital registrations found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

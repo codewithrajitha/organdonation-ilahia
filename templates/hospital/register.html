@@ -1,0 +1,381 @@
+{##}
+{#<!DOCTYPE html>#}
+{#<html lang="en">#}
+{#<head>#}
+{#    <meta charset="UTF-8">#}
+{#    <title>REGISTRATION</title>#}
+{#    <style>#}
+{#        body {#}
+{#            font-family: Arial, sans-serif;#}
+{#            background-color: #f2f2f2;#}
+{#        }#}
+{##}
+{#        h1 {#}
+{#            text-align: center;#}
+{#        }#}
+{##}
+{#        form {#}
+{#            width: 350px;#}
+{#            margin: auto;#}
+{#            background-color: white;#}
+{#            padding: 20px;#}
+{#            border: 1px solid #ccc;#}
+{#            border-radius: 5px;#}
+{#        }#}
+{##}
+{#        label {#}
+{#            display: inline-block;#}
+{#            width: 100px;#}
+{#            margin-bottom: 10px;#}
+{#        }#}
+{##}
+{#        input {#}
+{#            width: 200px;#}
+{#            padding: 5px;#}
+{#            margin-bottom: 10px;#}
+{#        }#}
+{##}
+{#        button {#}
+{#            width: 100%;#}
+{#            padding: 8px;#}
+{#            background-color: #4CAF50;#}
+{#            color: white;#}
+{#            border: none;#}
+{#            cursor: pointer;#}
+{#        }#}
+{##}
+{#        button:hover {#}
+{#            background-color: #45a049;#}
+{#        }#}
+{#    </style>#}
+{#</head>#}
+{#<body>#}
+{##}
+{#<h1>Registration Form</h1>#}
+{##}
+{#<form action="/myapp/hospital_register_post/" method="post">#}
+{##}
+{##}
+{#    <label for="username">Username</label>#}
+{#    <input type="text" name="username"><br>#}
+{##}
+{#    <label for="password">Password</label>#}
+{#    <input type="text" name="password"><br>#}
+{##}
+{#    <label>Name</label>#}
+{#    <input type="text" name="name"><br>#}
+{##}
+{#    <label>Email</label>#}
+{#    <input type="email" name="email"><br>#}
+{##}
+{#    <label>Phone</label>#}
+{#    <input type="tel" name="phone"><br>#}
+{##}
+{#    <label>Place</label>#}
+{#    <input type="text" name="place"><br>#}
+{##}
+{#    <label>Pin</label>#}
+{#    <input type="text" name="pin"><br>#}
+{##}
+{#    <label>District</label>#}
+{#    <input type="text" name="district"><br>#}
+{##}
+{#    <label>Latitude</label>#}
+{#    <input type="text" name="latitude"><br>#}
+{##}
+{#    <label>Longitude</label>#}
+{#    <input type="text" name="longitude"><br>#}
+{##}
+{#    <button type="submit">Submit</button>#}
+{#</form>#}
+{##}
+{#</body>#}
+{#</html>#}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hospital Registration - Night Mountains</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(to bottom, #2c1a4d, #0f0820);
+      color: #e0d9ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px; /* Space for scrolling on mobile */
+    }
+
+    /* Background stars */
+    .stars {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 150px 90px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 220px 40px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 150px, #fff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 80px 120px, #fff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 300px 300px, 250px 250px, 180px 180px;
+      opacity: 0.7;
+      animation: twinkle 20s infinite alternate;
+      z-index: -2;
+    }
+
+    @keyframes twinkle {
+      0%,100% { opacity: 0.6; }
+      50%     { opacity: 0.95; }
+    }
+
+    .landscape {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 60%;
+      background: linear-gradient(to top, #0a0515 0%, transparent 40%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .mountains {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        conic-gradient(from 90deg at 50% 100%, transparent 30deg, #0b0a1a 60deg, #0b0a1a 120deg, transparent 150deg),
+        conic-gradient(from 90deg at 30% 80%, transparent 20deg, #120f2a 50deg, #120f2a 100deg, transparent 130deg),
+        conic-gradient(from 90deg at 70% 60%, transparent 25deg, #1a1638 55deg, #1a1638 105deg, transparent 135deg);
+      background-size: 100% 100%, 100% 100%, 100% 100%;
+      filter: blur(1px);
+    }
+
+    .reg-card {
+      position: relative;
+      width: 100%;
+      max-width: 600px; /* Wider for registration */
+      padding: 40px;
+      background: rgba(30, 20, 60, 0.45);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 24px;
+      border: 1px solid rgba(180, 160, 255, 0.12);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #f0e8ff;
+      text-align: center;
+      letter-spacing: -0.5px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr; /* Two column layout */
+      gap: 15px 20px;
+    }
+
+    /* Full width for certain fields */
+    .full-width {
+      grid-column: span 2;
+    }
+
+    .form-group {
+      position: relative;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px 14px 44px;
+      background: rgba(50, 40, 90, 0.6);
+      border: 1px solid rgba(160, 140, 255, 0.25);
+      border-radius: 12px;
+      color: white;
+      font-size: 0.95rem;
+      transition: all 0.25s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #b19cff;
+      box-shadow: 0 0 0 3px rgba(177, 156, 255, 0.25);
+      background: rgba(60, 50, 100, 0.7);
+    }
+
+    /* Pattern validation styling */
+    input:invalid:not(:placeholder-shown) {
+        border-color: #ff6b6b;
+        box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.2);
+    }
+
+    .icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #b0a0ff;
+      font-size: 1.1rem;
+      pointer-events: none;
+    }
+
+    .btn-submit {
+      grid-column: span 2;
+      margin-top: 10px;
+      padding: 16px;
+      background: linear-gradient(90deg, #7c5cff, #b19cff);
+      border: none;
+      border-radius: 50px;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 8px 25px rgba(124, 92, 255, 0.35);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(124, 92, 255, 0.5);
+    }
+
+    .login-link {
+      grid-column: span 2;
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #c0b8ff;
+    }
+
+    .login-link a {
+      color: #b19cff;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 600px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      .full-width {
+        grid-column: span 1;
+      }
+      .btn-submit {
+        grid-column: span 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="stars"></div>
+<div class="landscape">
+  <div class="mountains"></div>
+</div>
+
+<div class="reg-card">
+  <h1>Hospital Registration</h1>
+
+  <form action="/myapp/hospital_register_post/" method="post">
+    <div class="form-group">
+      <span class="icon">👤</span>
+      <input type="text" name="username" placeholder="Username" required>
+    </div>
+
+    <div class="form-group">
+      <span class="icon">🔒</span>
+      <input type="password" name="password" placeholder="Password" required>
+    </div>
+
+    <div class="form-group full-width">
+      <span class="icon">🏥</span>
+      <input type="text" name="name" placeholder="Hospital Name" required>
+    </div>
+
+    <div class="form-group full-width">
+      <span class="icon">✉️</span>
+      <input type="email" name="email" placeholder="Email Address" required>
+    </div>
+
+    <div class="form-group full-width">
+      <span class="icon">📞</span>
+      <input type="tel" name="phone" placeholder="Phone (10 digits)" pattern="[0-9]{10}" title="Please enter a 10-digit phone number" required>
+    </div>
+
+    <div class="form-group">
+      <span class="icon">📍</span>
+      <input type="text" name="place" placeholder="Place" required>
+    </div>
+
+    <div class="form-group">
+      <span class="icon">📮</span>
+      <input type="text" name="pin" placeholder="Pincode" pattern="[0-9]{6}" title="6-digit pincode" required>
+    </div>
+
+    <div class="form-group full-width">
+      <span class="icon">🏛️</span>
+      <input type="text" name="district" placeholder="District" required>
+    </div>
+
+    <div class="form-group">
+      <span class="icon">🌐</span>
+      <input type="text" name="latitude" placeholder="Latitude" pattern="^-?([1-8]?[0-9](\.[0-9]+)?|90(\.0+)?)$" title="Valid latitude (-90 to 90)" required>
+    </div>
+
+    <div class="form-group">
+      <span class="icon">🌐</span>
+      <input type="text" name="longitude" placeholder="Longitude" pattern="^-?((1[0-7][0-9]|[1-9]?[0-9])(\.[0-9]+)?|180(\.0+)?)$" title="Valid longitude (-180 to 180)" required>
+    </div>
+
+    <button type="submit" class="btn-submit">Complete Registration</button>
+
+    <div class="login-link">
+      Already have an account? <a href="/myapp/login_page/">Login here</a>
+    </div>
+  </form>
+</div>
+
+</body>
+</html>

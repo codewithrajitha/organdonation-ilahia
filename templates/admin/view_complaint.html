@@ -1,0 +1,98 @@
+{% extends 'admin/home.html' %}
+{% block body %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Complaint</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        .table-container {
+            width: 90%;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #af3aff;
+            color: #ffe2d2;
+            text-transform: uppercase;
+            font-size: 14px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        td {
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="table-container">
+        <h2>View Complaints</h2>
+
+        <table>
+            <tr>
+                <th>Si No</th>
+                <th>User Name</th>
+                <th>Complaint</th>
+                <th>Reply</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+
+            {% for i in data %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>{{ i.USER.name }}</td>
+                <td>{{ i.complaint }}</td>
+                <td>
+                    {% if i.reply %}
+                        {{ i.reply }}
+                    {% else %}
+                        <span style="color:red;">Pending</span>
+                    {% endif %}
+                </td>
+                <td>{{ i.date }}</td>
+                <td>
+                    <a href="/myapp/admin_reply/{{ i.id }}" class="btn btn-success">Send Reply</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>
+{% endblock %}

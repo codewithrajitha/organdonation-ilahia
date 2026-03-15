@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Organs</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f0f4f8;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        .organ-view-wrapper {
+            padding: 50px 20px;
+        }
+
+        .organ-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .organ-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(30, 60, 114, 0.2);
+        }
+
+        .organ-header h1 {
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .hospital-details {
+            font-size: 1.1rem;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .table-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .organ-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+
+        .organ-table thead th {
+            border: none;
+            color: #64748b;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .organ-table tbody tr {
+            background-color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .organ-table tbody tr:hover {
+            transform: scale(1.01);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .organ-table td {
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .organ-table td:first-child { border-left: 1px solid #f1f5f9; border-radius: 10px 0 0 10px; }
+        .organ-table td:last-child { border-right: 1px solid #f1f5f9; border-radius: 0 10px 10px 0; }
+
+        .blood-badge {
+            background: #fee2e2;
+            color: #dc2626;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: 1px solid #fecaca;
+        }
+
+        .btn-req {
+            background: #2f80ed;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-req:hover {
+            background: #1e62c1;
+            color: white;
+            box-shadow: 0 4px 12px rgba(47, 128, 237, 0.3);
+        }
+
+        .empty-state {
+            padding: 60px !important;
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        .back-btn {
+            margin-bottom: 25px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="organ-view-wrapper">
+    <div class="organ-container">
+
+        <a href="/myapp/user_home/" class="btn btn-outline-primary back-btn">← Back to Dashboard</a>
+
+        <div class="organ-header">
+            <h1>{{ hospital.hospitalname }}</h1>
+            <div class="hospital-details">
+                <span>📍 {{ hospital.place }}, {{ hospital.district }}</span>
+                <span style="opacity: 0.4;">|</span>
+                <span>📞 {{ hospital.phone }}</span>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="organ-table">
+                <thead>
+                    <tr>
+                        <th>Organ Type</th>
+                        <th>Blood Group</th>
+                        <th>Quantity Available</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in organs %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center justify-content-center">
+                                <div class="bg-primary text-white rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 35px; height: 35px;">
+                                    {{ i.organ_type|first|upper }}
+                                </div>
+                                <strong>{{ i.organ_type }}</strong>
+                            </div>
+                        </td>
+                        <td><span class="blood-badge">{{ i.blood_type }}</span></td>
+                        <td>
+                            <span class="fw-bold text-dark">{{ i.quantity }}</span>
+                            <span class="text-muted">Units</span>
+                        </td>
+                        <td>
+                            <a href="/myapp/user_donation_request/{{ i.id }}" class="btn-req">Send Request</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="empty-state">
+                            <img src="https://cdn-icons-png.flaticon.com/512/7465/7465679.png" width="60" class="mb-3 opacity-25"><br>
+                            No organs currently listed for this hospital.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

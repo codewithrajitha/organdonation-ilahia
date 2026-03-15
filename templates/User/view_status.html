@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Tracking</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f7f9;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        .status-wrapper {
+            padding: 40px 20px;
+        }
+
+        .status-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .status-header {
+            border-bottom: 2px solid #f1f4f8;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+        }
+
+        .status-header h2 {
+            color: #1e293b;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .status-header p {
+            color: #64748b;
+            margin: 0;
+        }
+
+        .status-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .status-table th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 15px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .status-table td {
+            padding: 20px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .hospital-tag {
+            display: block;
+            font-size: 0.8rem;
+            color: #2f80ed;
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        /* Status Badges */
+        .badge {
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-approved {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .status-rejected {
+            background-color: #fee2e2;
+            color: #991b1b;
+        }
+
+        .report-link {
+            display: inline-flex;
+            align-items: center;
+            color: #475569;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .report-link:hover {
+            color: #2f80ed;
+        }
+
+        .back-btn {
+            margin-bottom: 25px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="status-wrapper">
+    <div class="status-container">
+
+        <a href="/myapp/user_home/" class="btn btn-outline-primary back-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-house-door me-2" viewBox="0 0 16 16">
+                <path d="M8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4.5a.5.5 0 0 0 .5-.5v-4h2v4a.5.5 0 0 0 .5.5H14a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146zM2.5 14V7.707l5.5-5.5 5.5 5.5V14H10v-4a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v4H2.5z"/>
+            </svg>
+            Back to Home
+        </a>
+
+        <div class="status-header">
+            <h2>Your Request Status</h2>
+            <p>Track the real-time progress of your organ donation requests</p>
+        </div>
+
+
+
+        <div class="table-responsive">
+            <table class="status-table">
+                <thead>
+                    <tr>
+                        <th>Organ & Hospital</th>
+                        <th>Required By</th>
+                        <th>Condition</th>
+                        <th>Current Status</th>
+                        <th>Medical Records</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for i in data %}
+                    <tr>
+                        <td>
+                            <div class="fw-bold text-dark">{{ i.ORGAN.organ_type }}</div>
+                            <span class="hospital-tag">🏥 {{ i.ORGAN.HOSPITAL.hospitalname }}</span>
+                        </td>
+                        <td>
+                            <div class="text-dark">{{ i.need_date }}</div>
+                            <small class="text-muted" style="font-size: 0.7rem;">Requested on: {{ i.date }}</small>
+                        </td>
+                        <td class="text-secondary" style="font-size: 0.9rem;">
+                            {{ i.medical_condition|truncatechars:50 }}
+                        </td>
+                        <td>
+                            {% if i.status == 'pending' %}
+                                <span class="badge status-pending">● Processing</span>
+                            {% elif i.status == 'approved' %}
+                                <span class="badge status-approved">✔ Approved</span>
+                            {% elif i.status == 'rejected' %}
+                                <span class="badge status-rejected">✘ Rejected</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ i.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ i.medical_report.url }}" target="_blank" class="report-link">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" class="bi bi-file-earmark-medical me-1" viewBox="0 0 16 16">
+                                    <path d="M7.5 5.5a.5.5 0 0 0-1 0v.634l-.549-.317a.5.5 0 1 0-.5.866L6 7l-.549.317a.5.5 0 1 0 .5.866l.549-.317V8.5a.5.5 0 1 0 1 0v-.634l.549.317a.5.5 0 1 0 .5-.866L8 7l.549-.317a.5.5 0 1 0-.5-.866l-.549.317V5.5zm-2 4.5a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5zm0 2a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1h-5z"/>
+                                    <path d="M14 14V4.5L9.5 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2zM9.5 3A1.5 1.5 0 0 0 11 4.5h2V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h5.5v2z"/>
+                                </svg>
+                                View File
+                            </a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 80px;">
+                            <img src="https://cdn-icons-png.flaticon.com/512/7465/7465679.png" width="60" style="opacity: 0.2;" class="mb-3">
+                            <p class="text-muted">You haven't made any donation requests yet.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

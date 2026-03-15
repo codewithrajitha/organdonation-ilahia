@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Records</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .header-section {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            margin: 0;
+            color: #2c3e50;
+            font-weight: 700;
+        }
+
+        .verified-badge {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #c8e6c9;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background-color: #2f80ed;
+            color: white;
+            border: none;
+        }
+
+        .table th {
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table td {
+            padding: 15px;
+            vertical-align: middle;
+            color: #444;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .status-pill {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .status-approved { background: #d4edda; color: #155724; }
+        .status-pending { background: #fff3cd; color: #856404; }
+
+        .bc-id {
+            font-family: 'Courier New', Courier, monospace;
+            color: #2f80ed;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .back-btn {
+            border-radius: 8px;
+            padding: 8px 20px;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-section">
+        <div>
+            <h2 class="page-title">My Donation History</h2>
+            <p class="text-muted mb-0">Records retrieved from Immutable Ledger</p>
+        </div>
+        <span class="verified-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-shield-check me-1" viewBox="0 0 16 16">
+                <path d="M8 0.5a.5.5 0 0 0-1 0v.5H3a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-11a2 2 0 0 0-2-2h-4v-.5zM4.5 3h7A1.5 1.5 0 0 1 13 4.5v11A1.5 1.5 0 0 1 11.5 17h-7A1.5 1.5 0 0 1 3 15.5v-11A1.5 1.5 0 0 1 4.5 3z"/>
+            </svg>
+            Blockchain Verified
+        </span>
+    </div>
+
+    <a href="/myapp/user_home/" class="btn btn-outline-primary mb-4 back-btn">← Back to Dashboard</a>
+
+    <div class="table-container">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th>SL.No</th>
+                    <th>Hospital</th>
+                    <th>Organ Type</th>
+                    <th>Blood Group</th>
+                    <th>Status</th>
+                    <th>Timestamp</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td><span class="bc-id">{{ forloop.counter }}</span></td>
+                    <td class="fw-bold">{{ i.hospital_name }}</td>
+                    <td>{{ i.organType }}</td>
+                    <td><span class="badge bg-light text-dark border">{{ i.bloodGroup }}</span></td>
+                    <td>
+                        <span class="status-pill {% if i.status == 'approved' %}status-approved{% else %}status-pending{% endif %}">
+                            {{ i.status }}
+                        </span>
+                    </td>
+                    <td class="text-muted" style="font-size: 0.85rem;">{{ i.date }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="py-5 text-muted">No blockchain-verified records found for your account.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="mt-4 text-center">
+        <small class="text-muted">
+            Note: These records are permanent and cannot be modified by any authority. 
+        </small>
+    </div>
+</div>
+
+</body>
+</html>

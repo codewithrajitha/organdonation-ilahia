@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaints</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            max-width: 900px;
+            margin-top: 40px;
+            margin-bottom: 50px;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .page-title {
+            color: #2c3e50;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .card-history {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background-color: #34495e;
+            color: white;
+        }
+
+        .table th {
+            padding: 15px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+
+        .table td {
+            padding: 18px 15px;
+            vertical-align: middle;
+            border-color: #f1f1f1;
+        }
+
+        .complaint-text {
+            max-width: 300px;
+            text-align: left;
+            font-style: italic;
+            color: #555;
+        }
+
+        .reply-box {
+            background: #fdfdfd;
+            border-radius: 8px;
+            padding: 10px;
+            border-left: 4px solid #2f80ed;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #2c3e50;
+        }
+
+        .pending-badge {
+            background-color: #fff3cd;
+            color: #856404;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid #ffeeba;
+        }
+
+        .date-text {
+            font-size: 0.85rem;
+            color: #95a5a6;
+        }
+
+        .btn-back {
+            border-radius: 8px;
+            padding: 8px 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="page-header">
+        <h2 class="page-title">Complaint History</h2>
+        <a href="/myapp/user_home/" class="btn btn-outline-secondary btn-back">← Back to Home</a>
+    </div>
+
+    <div class="card-history">
+        <table class="table text-center">
+            <thead>
+                <tr>
+                    <th style="width: 10%">#</th>
+                    <th style="width: 40%">Complaint Details</th>
+                    <th style="width: 20%">Date</th>
+                    <th style="width: 30%">Hospital Reply</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                <tr>
+                    <td><span class="fw-bold text-muted">{{ forloop.counter }}</span></td>
+                    <td>
+                        <div class="complaint-text">
+                            "{{ i.complaint }}"
+                        </div>
+                    </td>
+                    <td><span class="date-text">{{ i.date }}</span></td>
+                    <td>
+                        {% if i.reply == "pending" %}
+                            <span class="pending-badge">Awaiting Response</span>
+                        {% else %}
+                            <div class="reply-box">
+                                <strong>Reply:</strong> {{ i.reply }}
+                            </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="py-5 text-muted">
+                        <img src="https://cdn-icons-png.flaticon.com/512/7465/7465679.png" width="50" class="mb-3 opacity-50"><br>
+                        No complaints submitted yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

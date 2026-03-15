@@ -1,0 +1,167 @@
+{% extends 'admin/home.html' %}
+{% block body %}
+
+<style>
+    body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: linear-gradient(135deg, #eef2f7, #f9fbff);
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Top Bar */
+    .top-bar {
+        width: 95%;
+        margin: 30px auto 15px auto;
+        display: flex;
+        justify-content: space-between;  /* pushes button to right */
+        align-items: center;
+    }
+
+    .top-bar h2 {
+        color: #333;
+        font-weight: 600;
+        margin: 0;
+    }
+
+    /* Home Button Right Side */
+    .home-btn {
+        padding: 10px 24px;
+        background: linear-gradient(135deg, #007bff, #004aad);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 10px rgba(0, 123, 255, 0.3);
+    }
+
+    .home-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 18px rgba(0, 123, 255, 0.4);
+    }
+
+    /* Table Container */
+    .hospital-container {
+        width: 95%;
+        margin: 0 auto 40px auto;
+        background: #ffffff;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 900px;
+    }
+
+    th, td {
+        padding: 14px;
+        text-align: center;
+        font-size: 14px;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background: linear-gradient(45deg, #28a745, #1e7e34);
+        color: white;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+
+    tr:hover {
+        background-color: #e6f7ec;
+        transition: 0.3s;
+    }
+
+    td {
+        color: #555;
+    }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+
+        table, thead, tbody, th, td, tr {
+            display: block;
+        }
+
+        thead {
+            display: none;
+        }
+
+        tr {
+            margin-bottom: 15px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        td {
+            text-align: right;
+            padding-left: 50%;
+            position: relative;
+            font-size: 13px;
+        }
+
+        td::before {
+            content: attr(data-label);
+            position: absolute;
+            left: 15px;
+            width: 45%;
+            text-align: left;
+            font-weight: bold;
+            color: #333;
+        }
+    }
+</style>
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <h2>Approved Hospitals</h2>
+    <a href="/myapp/admin_home/" class="home-btn">Home</a>
+</div>
+
+<!-- Table Section -->
+<div class="hospital-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Place</th>
+                <th>Pin</th>
+                <th>District</th>
+                <th>Latitude</th>
+                <th>Longitude</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for i in data %}
+            <tr>
+                <td data-label="Name">{{ i.name }}</td>
+                <td data-label="Email">{{ i.email }}</td>
+                <td data-label="Phone">{{ i.phone }}</td>
+                <td data-label="Place">{{ i.place }}</td>
+                <td data-label="Pin">{{ i.pin }}</td>
+                <td data-label="District">{{ i.district }}</td>
+                <td data-label="Latitude">{{ i.latitude }}</td>
+                <td data-label="Longitude">{{ i.longitude }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

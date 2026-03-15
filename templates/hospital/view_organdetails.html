@@ -1,0 +1,246 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Organ Details</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <style>
+{#        body {#}
+{#            font-family: "Segoe UI", Arial, sans-serif;#}
+{#            background: linear-gradient(135deg, #eef2f7, #f8fbff);#}
+{#            margin: 0;#}
+{#            padding: 0;#}
+{#        }#}
+
+        /* Top Bar */
+        .top-bar {
+            width: 90%;
+            margin: 30px auto 10px auto;
+            position: relative;
+            text-align: center;
+        }
+
+        .top-bar h2 {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .home-btn {
+            position: absolute;
+            right: 0;
+            top: 0;
+            padding: 8px 18px;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+
+        .home-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+{#        /* Container */#}
+{#        .container {#}
+{#            width: 90%;#}
+{#            margin: 20px auto 40px auto;#}
+{#            background: #ffffff;#}
+{#            padding: 25px;#}
+{#            border-radius: 15px;#}
+{#            box-shadow: 0 8px 20px rgba(0,0,0,0.1);#}
+{#        }#}
+
+        /* Search Bar */
+        .search-box {
+            margin-bottom: 15px;
+            text-align: right;
+        }
+
+        .search-box input {
+            padding: 8px 12px;
+            width: 250px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 6px rgba(0,123,255,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+        }
+
+        th {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+            padding: 14px;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        tr {
+            border-bottom: 1px solid #ddd;
+            transition: 0.3s ease;
+        }
+
+        tr:hover {
+            background-color: #eef5ff;
+            transform: scale(1.01);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+            margin: 2px;
+            display: inline-block;
+            transition: 0.3s ease;
+        }
+
+        .btn-edit {
+            background: linear-gradient(45deg, #28a745, #1e7e34);
+        }
+
+        .btn-edit:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .btn-delete {
+            background: linear-gradient(45deg, #dc3545, #b21f2d);
+        }
+
+        .btn-delete:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Responsive */
+        @media(max-width: 768px) {
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+
+            th {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                background: white;
+                padding: 10px;
+                border-radius: 10px;
+            }
+
+            td {
+                text-align: right;
+                padding-left: 50%;
+                position: relative;
+            }
+
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 15px;
+                font-weight: bold;
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="top-bar">
+    <h2>Update Organ Details</h2>
+<br><br>
+<a href="/myapp/hospital_index/" class="btn btn-primary">Back to Home</a><br><br>
+</div>
+
+<div class="container">
+
+    <!-- Search -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search organ type...">
+    </div>
+
+    <table id="organTable">
+        <thead>
+            <tr>
+                <th>Si No</th>
+                <th>Hospital</th>
+                <th>Quantity</th>
+                <th>Organ Type</th>
+                <th>Organ Condition</th>
+                <th>Blood Type</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+        {% for i in data %}
+        <tr>
+            <td data-label="Si No">{{ forloop.counter }}</td>
+            <td data-label="Hospital">{{ i.HOSPITAL.name }}</td>
+            <td data-label="Quantity">{{ i.quantity }}</td>
+            <td data-label="Organ Type">{{ i.organ_type }}</td>
+            <td data-label="Organ Condition">{{ i.organ_condition }}</td>
+            <td data-label="Blood Type">{{ i.blood_type }}</td>
+            <td data-label="Action">
+                <a href="/myapp/hospital_edit_details/{{ i.id }}" class="btn btn-edit">Edit</a>
+                <a href="/myapp/hospital_delete_details/{{ i.id }}"
+                   class="btn btn-delete"
+                   onclick="return confirm('Are you sure you want to delete this organ?');">
+                   Delete
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+<!-- Search Script -->
+<script>
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("#organTable tbody tr");
+
+    rows.forEach(row => {
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(filter) ? "" : "none";
+    });
+});
+</script>
+
+</body>
+</html>
